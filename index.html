@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TBC( The Budget Computer) | High Quality & Performance</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #04060a;
+            --bg-card: rgba(10, 14, 24, 0.88);
+            --bg-card-border: rgba(0, 240, 255, 0.22);
+            --primary: #00f0ff;
+            --primary-glow: rgba(0, 240, 255, 0.35);
+            --secondary: #8a2be2;
+            --secondary-glow: rgba(138, 43, 226, 0.35);
+            --text-main: #f0f4f8;
+            --text-muted: #94a3b8;
+            --radius-lg: 16px;
+            --radius-md: 10px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        /* High Quality Background Graphics & Grid Mesh */
+        .tech-bg-graphics {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -3;
+            pointer-events: none;
+            background: 
+                radial-gradient(circle at 50% 0%, rgba(0, 240, 255, 0.12) 0%, transparent 60%),
+                radial-gradient(circle at 85% 60%, rgba(138, 43, 226, 0.12) 0%, transparent 50%),
+                linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+        }
+
+        /* Glowing Background Orbs */
+        .glow-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(100px);
+            pointer-events: none;
+            z-index: -2;
+            opacity: 0.6;
+        }
+
+        .glow-orb-1 {
+            width: 450px;
+            height: 450px;
+            background: var(--primary-glow);
+            top: 10%;
+            left: -100px;
+        }
+
+        .glow-orb-2 {
+            width: 500px;
+            height: 500px;
+            background: var(--secondary-glow);
+            bottom: 10%;
+            right: -100px;
+        }
+
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Header Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            padding: 16px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(4, 6, 10, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--bg-card-border);
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--primary);
+            text-shadow: 0 0 15px var(--primary-glow);
+        }
+
+        .founder-badge-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 240, 255, 0.08);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .founder-badge-header span {
+            color: #fff;
+            font-weight: 800;
+        }
+
+        nav {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.92rem;
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff;
+            padding: 10px 22px;
+            border-radius: 30px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 140px 8% 80px;
+            overflow: hidden;
+        }
+
+        .video-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .video-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.22) contrast(1.2);
+        }
+
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(4, 6, 10, 0.3) 0%, var(--bg-dark) 90%);
+        }
+
+        .hero-content {
+            max-width: 900px;
+            text-align: center;
+            z-index: 1;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 8px 18px;
+            background: rgba(0, 240, 255, 0.1);
+            border: 1px solid rgba(0, 240, 255, 0.35);
+            border-radius: 50px;
+            color: var(--primary);
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+            box-shadow: 0 0 15px var(--primary-glow);
+        }
+
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+            line-height: 1.1;
+            font-weight: 700;
+            margin-bottom: 24px;
+            background: linear-gradient(180deg, #ffffff 0%, #a0aec0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff;
+            padding: 16px 36px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1rem;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--bg-card-border);
+            color: #fff;
+            padding: 16px 36px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1rem;
+            text-decoration: none;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 100px 8%;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 60px;
+        }
+
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #fff 0%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-desc {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        /* Category Filter Tabs */
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--bg-card-border);
+            color: var(--text-muted);
+            padding: 10px 22px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff;
+            border-color: transparent;
+        }
+
+        /* Product Showcase Grid - STATIC / NO HOVER TRANSITION VISUALS */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: var(--bg-card);
+            border: 1px solid var(--bg-card-border);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            position: relative;
+            backdrop-filter: blur(12px);
+            overflow: hidden;
+        }
+
+        /* Completely static card - no transition or movement */
+        .product-card:hover {
+            transform: none !important;
+            box-shadow: none !important;
+            border-color: var(--bg-card-border) !important;
+        }
+
+        .product-img-wrapper {
+            width: 100%;
+            height: 200px;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 20px;
+            background: rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .product-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-card:hover .product-img-wrapper img {
+            transform: none !important;
+        }
+
+        .product-tag {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(4, 6, 10, 0.85);
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .product-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .product-specs {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .product-specs li {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .product-specs li::before {
+            content: "•";
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid var(--bg-card-border);
+        }
+
+        .price {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .buy-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--bg-card-border);
+            color: var(--primary);
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Founder Showcase Section */
+        .founder-section {
+            background: rgba(138, 43, 226, 0.04);
+            border-top: 1px solid var(--bg-card-border);
+            border-bottom: 1px solid var(--bg-card-border);
+            position: relative;
+        }
+
+        .founder-container {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .founder-img-card {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid var(--primary);
+        }
+
+        .founder-img-card img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            object-position: center 20%;
+            display: block;
+        }
+
+        .founder-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 30px;
+            background: linear-gradient(0deg, rgba(4,6,10,0.95) 0%, rgba(4,6,10,0) 100%);
+        }
+
+        .founder-role {
+            color: var(--primary);
+            font-weight: 700;
+            letter-spacing: 1px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+
+        .founder-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+        }
+
+        .founder-bio h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .founder-bio p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+        }
+
+        .quote-box {
+            background: var(--bg-card);
+            border-left: 4px solid var(--primary);
+            padding: 20px;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            margin-top: 30px;
+            font-style: italic;
+            color: #d0d7de;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            border: 1px solid var(--bg-card-border);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            backdrop-filter: blur(16px);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--bg-card-border);
+            border-radius: var(--radius-md);
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--bg-card-border);
+            padding: 40px 8%;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            background: rgba(4, 6, 10, 0.9);
+        }
+
+        footer p span {
+            color: var(--primary);
+        }
+
+        @media (max-width: 900px) {
+            header { padding: 15px 5%; }
+            nav { display: none; }
+            .founder-container { grid-template-columns: 1fr; }
+            section { padding: 70px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Professional Background Layer & Glowing Graphics -->
+    <div class="tech-bg-graphics"></div>
+    <div class="glow-orb glow-orb-1"></div>
+    <div class="glow-orb glow-orb-2"></div>
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Header Navigation -->
+    <header>
+        <a href="#" class="logo">TBC <span>The Budget Computer</span></a>
+        
+        <div class="founder-badge-header">
+            Founder: <span>Shazim Kamal</span>
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#laptops">Refurbished Laptops</a>
+            <a href="#about">About Founder</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <a href="#laptops" class="nav-btn">View Inventory</a>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="video-container">
+            <video autoplay loop muted playsinline poster="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=1920&auto=format&fit=crop">
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-hands-typing-on-a-glowing-keyboard-41382-large.mp4" type="video/mp4">
+            </video>
+            <div class="video-overlay"></div>
+        </div>
+
+        <div class="hero-content">
+            <span class="badge">100% Tested Refurbished Machines</span>
+            <h1>Certified Refurbished Dell, Lenovo, ASUS & HP Laptops</h1>
+            <p>Get premium performance at unbeatable prices. Fully tested, cleaned, benchmarked, and ready for work, study, or gaming.</p>
+            <div class="hero-actions">
+                <a href="#laptops" class="btn-primary">Browse Refurbished Stock</a>
+                <a href="#about" class="btn-secondary">Meet Founder Abdul Samad</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Laptop Inventory Section -->
+    <section id="laptops">
+        <div class="section-header">
+            <h2 class="section-title">Refurbished Inventory</h2>
+            <p class="section-desc">Select by brand or category. All laptops are strictly inspected and guaranteed for quality performance.</p>
+        </div>
+
+        <div class="filter-tabs">
+            <button class="tab-btn active" onclick="filterLaptops('all', event)">All Brands</button>
+            <button class="tab-btn" onclick="filterLaptops('dell', event)">Dell (₹10k - ₹35k)</button>
+            <button class="tab-btn" onclick="filterLaptops('lenovo', event)">Lenovo (₹15k - ₹65k)</button>
+            <button class="tab-btn" onclick="filterLaptops('asus', event)">ASUS (₹20k - ₹80k)</button>
+            <button class="tab-btn" onclick="filterLaptops('hp', event)">HP (₹15k - ₹90k)</button>
+            <button class="tab-btn" onclick="filterLaptops('gaming', event)">Gaming Laptops</button>
+        </div>
+
+        <div class="product-grid" id="product-grid"></div>
+    </section>
+
+    <!-- Founder Showcase Section -->
+    <section class="founder-section" id="about">
+        <div class="founder-container">
+            <div class="founder-img-card">
+                <img src="Abdul.png" alt="Shazim Kamal - Founder">
+                <div class="founder-overlay">
+                    <div class="founder-role">Founder & Owner</div>
+                    <div class="founder-name">Shazim Kamal</div>
+                </div>
+            </div>
+            <div class="founder-bio">
+                <span class="badge">Trusted Refurbished Dealer</span>
+                <h3>Premium Refurbished Laptops at Fair Prices</h3>
+                <p>Welcome to <strong>AS Refurbished Laptops</strong>. Founded by <strong>Shazim Kamal</strong>, we specialize exclusively in tested, reliable, refurbished laptops from top global brands like Dell, Lenovo, ASUS, and HP.</p>
+                
+                <div class="quote-box">
+                    "We make high-performance laptop technology affordable and accessible for everyone."
+                    <div style="margin-top: 8px; font-weight: bold; font-style: normal; color: var(--primary);">— Shazim Kamal</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="section-header">
+            <h2 class="section-title">Inquire & Purchase</h2>
+            <p class="section-desc">Fill out the details below to send an instant inquiry directly to my Gmail & WhatsApp (+91 7052843375).</p>
+        </div>
+
+        <div class="contact-container">
+            <form id="contact-form" onsubmit="handleFormSubmit(event)">
+                <input type="hidden" name="access_key" value="5b0e2303-4f28-41f4-b042-0f84d1ea7eb2">
+                <input type="hidden" name="subject" value="New Laptop Inquiry - AS Refurbished Laptops">
+                <input type="hidden" name="from_name" value="AS Refurbished Store">
+
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" name="name" class="form-control" placeholder="Your Full Name" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone / WhatsApp Number</label>
+                    <input type="text" id="phone" name="phone" class="form-control" placeholder="e.g. +91 9876543210" required>
+                </div>
+                <div class="form-group">
+                    <label for="laptop-interest">Selected Refurbished Laptop Model</label>
+                    <input type="text" id="laptop-interest" name="laptop_model" class="form-control" placeholder="e.g. Refurbished Dell G15 Gaming">
+                </div>
+                <div class="form-group">
+                    <label for="message">Message / Budget Preference</label>
+                    <textarea id="message" name="message" class="form-control" placeholder="Specify your requirements..." required></textarea>
+                </div>
+                <button type="submit" id="submit-btn" class="btn-primary" style="width: 100%;">Send Inquiry via WhatsApp & Email</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 <span>AS Refurbished Laptop Sales</span>. All Rights Reserved. Founded by <span>Abdul Samad</span>.</p>
+    </footer>
+
+    <script>
+        const MY_WHATSAPP_NUMBER = "917052843375"; 
+
+        const laptops = [
+            { id: 1, brand: "dell", name: "Refurbished Dell Latitude 3400", price: "₹12,500", isGaming: false, specs: ["Intel Core i3 8th Gen", "8GB RAM", "256GB SSD", "14-inch HD Display"], image: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?q=80&w=800&auto=format&fit=crop", tag: "Dell Essential" },
+            { id: 2, brand: "dell", name: "Refurbished Dell Latitude 5490", price: "₹22,000", isGaming: false, specs: ["Intel Core i5 8th Gen", "16GB RAM", "512GB SSD", "14-inch Full HD"], image: "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?q=80&w=800&auto=format&fit=crop", tag: "Best Value Dell" },
+            { id: 3, brand: "dell", name: "Refurbished Dell G15 Gaming", price: "₹34,500", isGaming: true, specs: ["Intel Core i5 10th Gen", "4GB GTX 1650", "8GB RAM", "512GB SSD"], image: "https://images.unsplash.com/photo-1603302576837-37561b2e2302?q=80&w=800&auto=format&fit=crop", tag: "Dell Gaming" },
+            { id: 4, brand: "lenovo", name: "Refurbished Lenovo ThinkPad L480", price: "₹18,500", isGaming: false, specs: ["Intel Core i5 8th Gen", "8GB DDR4 RAM", "256GB SSD"], image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?q=80&w=800&auto=format&fit=crop", tag: "Lenovo Business" },
+            { id: 5, brand: "lenovo", name: "Refurbished Lenovo IdeaPad Gaming 3", price: "₹42,000", isGaming: true, specs: ["AMD Ryzen 5 5600H", "4GB GTX 1650", "16GB RAM", "512GB SSD"], image: "https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?q=80&w=800&auto=format&fit=crop", tag: "Lenovo Gaming" },
+            { id: 6, brand: "lenovo", name: "Refurbished Lenovo Legion 5", price: "₹63,000", isGaming: true, specs: ["AMD Ryzen 7 5800H", "6GB RTX 3060", "16GB RAM", "512GB SSD"], image: "https://images.unsplash.com/photo-1603302576837-37561b2e2302?q=80&w=800&auto=format&fit=crop", tag: "High FPS Gaming" },
+            { id: 7, brand: "asus", name: "Refurbished ASUS VivoBook 15", price: "₹22,500", isGaming: false, specs: ["Intel Core i3 11th Gen", "8GB RAM", "512GB SSD"], image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=800&auto=format&fit=crop", tag: "ASUS Slim" },
+            { id: 8, brand: "asus", name: "Refurbished ASUS TUF Gaming F15", price: "₹48,000", isGaming: true, specs: ["Intel Core i5 11th Gen", "4GB RTX 3050", "16GB RAM", "512GB SSD"], image: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?q=80&w=800&auto=format&fit=crop", tag: "ASUS Gaming" },
+            { id: 9, brand: "asus", name: "Refurbished ASUS ROG Strix G15", price: "₹78,000", isGaming: true, specs: ["AMD Ryzen 7 6800H", "6GB RTX 3060", "16GB DDR5 RAM"], image: "https://images.unsplash.com/photo-1603302576837-37561b2e2302?q=80&w=800&auto=format&fit=crop", tag: "Extreme Gaming" },
+            { id: 10, brand: "hp", name: "Refurbished HP ProBook 440 G6", price: "₹19,000", isGaming: false, specs: ["Intel Core i5 8th Gen", "8GB RAM", "256GB SSD"], image: "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?q=80&w=800&auto=format&fit=crop", tag: "HP ProBook" },
+            { id: 11, brand: "hp", name: "Refurbished HP Pavilion Gaming 15", price: "₹44,000", isGaming: true, specs: ["AMD Ryzen 5 4600H", "4GB GTX 1650Ti", "16GB RAM"], image: "https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?q=80&w=800&auto=format&fit=crop", tag: "HP Gaming" },
+            { id: 12, brand: "hp", name: "Refurbished HP OMEN 16 Gaming", price: "₹88,000", isGaming: true, specs: ["Intel Core i7 12th Gen", "8GB RTX 3070", "16GB DDR5 RAM"], image: "https://images.unsplash.com/photo-1603302576837-37561b2e2302?q=80&w=800&auto=format&fit=crop", tag: "Flagship Gaming" }
+        ];
+
+        function renderLaptops(items) {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = items.map(laptop => `
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <span class="product-tag">${laptop.tag}</span>
+                        <img src="${laptop.image}" alt="${laptop.name}">
+                    </div>
+                    <h3 class="product-title">${laptop.name}</h3>
+                    <ul class="product-specs">
+                        ${laptop.specs.map(s => `<li>${s}</li>`).join('')}
+                    </ul>
+                    <div class="product-footer">
+                        <div class="price">${laptop.price}</div>
+                        <button class="buy-btn" onclick="inquireLaptop('${laptop.name}')">Inquire Now</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterLaptops(category, evt) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            if(evt) evt.target.classList.add('active');
+
+            if (category === 'all') {
+                renderLaptops(laptops);
+            } else if (category === 'gaming') {
+                renderLaptops(laptops.filter(l => l.isGaming === true));
+            } else {
+                renderLaptops(laptops.filter(l => l.brand === category));
+            }
+        }
+
+        function inquireLaptop(modelName) {
+            document.getElementById('laptop-interest').value = modelName;
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        async function handleFormSubmit(e) {
+            e.preventDefault();
+
+            const submitBtn = document.getElementById('submit-btn');
+            submitBtn.innerText = "Sending Inquiry...";
+            submitBtn.disabled = true;
+
+            const form = document.getElementById('contact-form');
+            const formData = new FormData(form);
+
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const laptop = document.getElementById('laptop-interest').value || "General Inquiry";
+            const message = document.getElementById('message').value;
+
+            try {
+                const response = await fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    body: formData
+                });
+                const result = await response.json();
+                if (result.success) {
+                    console.log("Email Sent Successfully via Web3Forms");
+                }
+            } catch (error) {
+                console.error("Email Sending Error:", error);
+            }
+
+            const whatsappMsg = `*New Laptop Inquiry - TBC (The Budget Computer)*%0A%0A` +
+                                `*Name:* ${encodeURIComponent(name)}%0A` +
+                                `*Phone:* ${encodeURIComponent(phone)}%0A` +
+                                `*Laptop Interested:* ${encodeURIComponent(laptop)}%0A` +
+                                `*Message:* ${encodeURIComponent(message)}`;
+
+            const whatsappUrl = `https://wa.me/${MY_WHATSAPP_NUMBER}?text=${whatsappMsg}`;
+
+            submitBtn.innerText = "Send Inquiry via WhatsApp & Email";
+            submitBtn.disabled = false;
+
+            window.open(whatsappUrl, '_blank');
+            form.reset();
+        }
+
+        /* High Quality Interactive Particle & Tech Mesh Canvas */
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 1.8 + 0.6;
+                this.speedX = (Math.random() - 0.5) * 0.4;
+                this.speedY = (Math.random() - 0.5) * 0.4;
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+            }
+
+            draw() {
+                ctx.fillStyle = 'rgba(0, 240, 255, 0.5)';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const count = Math.floor((canvas.width * canvas.height) / 12000);
+            for (let i = 0; i < count; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function drawMesh() {
+            for (let a = 0; a < particles.length; a++) {
+                for (let b = a; b < particles.length; b++) {
+                    let dx = particles[a].x - particles[b].x;
+                    let dy = particles[a].y - particles[b].y;
+                    let distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < 110) {
+                        ctx.strokeStyle = `rgba(0, 240, 255, ${0.15 - distance / 1100})`;
+                        ctx.lineWidth = 0.6;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[a].x, particles[a].y);
+                        ctx.lineTo(particles[b].x, particles[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animateCanvas() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            drawMesh();
+            requestAnimationFrame(animateCanvas);
+        }
+
+        renderLaptops(laptops);
+        initParticles();
+        animateCanvas();
+    </script>
+</body>
+</html>
